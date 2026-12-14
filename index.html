@@ -427,7 +427,11 @@ function renderNav(depts) {
     if (d.error) return link(d.slug, d.name, `<span class="dot" style="--c:var(--s-notstarted)"></span>`);
     const ks = krsOf(d);
     const flagged = attentionCount(ks) + ks.filter((k) => dueState(k) === "overdue").length;
-    const dot = `<span class="dot" style="--c:${flagged ? "var(--s-atrisk)" : "var(--s-ontrack)"}"></span>`;
+    // Amber: something is flagged. Green: work is under way (a key result is On Track or Completed)
+    // and nothing is flagged. Grey: nothing has started yet.
+    const moving = ks.some((k) => statusOf(k) === "On Track" || statusOf(k) === "Completed");
+    const color = flagged ? "var(--s-atrisk)" : moving ? "var(--s-ontrack)" : "var(--s-notstarted)";
+    const dot = `<span class="dot" style="--c:${color}"></span>`;
     return link(d.slug, d.name, dot, `<span class="pc">${pct(d.overall)}%</span>`);
   }).join("");
 
