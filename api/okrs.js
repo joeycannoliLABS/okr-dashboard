@@ -35,11 +35,14 @@ module.exports = async (req, res) => {
       const base = { slug: d.slug, name: d.name, group: d.group, tab: d.tab, sheetUrl: `https://docs.google.com/spreadsheets/d/${d.id}/edit` };
       if (d.error || !d.raw) return { ...base, error: d.error || "No data returned", objectives: [] };
       const parsed = parseSheet(d.raw, d.fmt || []);
-      return { ...base, unit: parsed.unit, cycle: parsed.cycle, overall: parsed.overall, objectives: parsed.objectives };
+      return { ...base, unit: parsed.unit, cycle: parsed.cycle, overall: parsed.overall, overallFromSheet: parsed.overallFromSheet, objectives: parsed.objectives };
     });
 
-    // Edge cache: fresh for 60 seconds, then served stale while it refreshes in the background.
-    res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=600");
+    // ?fresh=... comes from the Refresh button: a unique URL that skips the edge cache.
+    // Everything else: fresh for 60 seconds, then answered instantly from the last copy
+    // (for up to a day) while a new copy is fetched in the background.
+    const fresh = new URL(req.url, "http://localhost").searchParams.has("fresh");
+    res.setHeader("Cache-Control", fresh ? "no-store" : "s-maxage=60, stale-while-revalidate=86400");
     res.status(200).json({ year, departments, updatedAt: new Date().toISOString() });
   } catch (err) {
     res.setHeader("Cache-Control", "no-store");
