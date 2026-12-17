@@ -11,7 +11,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: dark;
@@ -94,6 +94,9 @@
   .live.err .dot { background: var(--s-atrisk); }
   .live button { background: transparent; color: var(--text); border: 1px solid var(--line); padding: 6px 13px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; }
   .tools { display: flex; align-items: center; gap: 10px; }
+  .pill-btn { background: transparent; color: var(--text); border: 1px solid var(--line); padding: 6px 13px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; }
+  .pill-btn:hover { border-color: var(--muted); }
+  .pill-btn:disabled { opacity: .5; cursor: default; }
   .icon-btn { width: 32px; height: 32px; display: inline-grid; place-items: center; background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; padding: 0; }
   .icon-btn:hover { border-color: var(--muted); }
   .icon-btn svg { width: 16px; height: 16px; display: block; }
@@ -218,6 +221,44 @@
     .lab { display: block; color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
   }
   @media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+  /* ---------- PDF summary (printed as 16:9 slides in the All-Hands deck style) ---------- */
+  #printDeck { display: none; }
+  @page { size: 13.333in 7.5in; margin: 0; }
+  @media print {
+    html, body { background: #1f1f1f !important; }
+    .shell { display: none !important; }
+    #printDeck { display: block; }
+  }
+  #printDeck { font-family: "Inter", Arial, sans-serif; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pd-slide { width: 13.333in; height: 7.5in; background: #1f1f1f; position: relative; overflow: hidden; box-sizing: border-box; padding: 0.55in 0.6in 0.8in; break-after: page; page-break-after: always; }
+  .pd-slide:last-child { break-after: auto; page-break-after: auto; }
+  .pd-eyebrow { color: #e84142; font-weight: 700; font-size: 12pt; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 6pt; }
+  .pd-title { font-weight: 700; font-size: 32pt; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  .pd-sub { color: #e84142; font-size: 15pt; margin: 8pt 0 0; }
+  .pd-label { color: #e84142; font-weight: 700; font-size: 11pt; letter-spacing: .02em; text-transform: uppercase; margin: 20pt 0 9pt; }
+  .pd-grid { display: grid; gap: 12pt; }
+  .pd-card { background: #27272a; border: 1px solid #3f3f46; border-radius: 14pt; padding: 13pt 15pt; display: flex; flex-direction: column; min-width: 0; }
+  .pd-badge { display: inline-grid; place-items: center; min-width: 24pt; height: 20pt; padding: 0 5pt; background: #e84142; color: #fff; font-weight: 700; font-size: 10.5pt; border-radius: 5pt; align-self: flex-start; margin-bottom: 9pt; }
+  .pd-name { font-weight: 700; font-size: 13pt; line-height: 1.2; }
+  .pd-muted { color: #a1a1aa; font-size: 9.5pt; line-height: 1.35; }
+  .pd-big { color: #e84142; font-weight: 700; font-size: 28pt; line-height: 1; margin: 10pt 0 7pt; }
+  .pd-stat .pd-big { font-size: 34pt; margin: 0 0 6pt; }
+  .pd-bar { height: 5pt; border-radius: 3pt; background: #3f3f46; overflow: hidden; margin-bottom: 8pt; }
+  .pd-bar span { display: block; height: 100%; background: #e84142; }
+  .pd-push { margin-top: auto; }
+  .pd-dept { padding: 11pt 14pt; }
+  .pd-dept .pd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8pt; margin-bottom: 8pt; }
+  .pd-dept .pd-big { font-size: 24pt; margin: 0; }
+  .pd-dept .pd-muted { font-size: 9pt; }
+  .pd-foot { position: absolute; left: .6in; right: .6in; bottom: .32in; display: flex; justify-content: space-between; color: #a1a1aa; font-size: 8pt; letter-spacing: .03em; }
+  .pd-cover { padding: 0; }
+  .pd-cover .pd-wedge { position: absolute; top: 0; right: 0; width: 46%; height: 40%; background: linear-gradient(200deg, #e84142 0%, #b3252a 55%, rgba(31,31,31,0) 100%); clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); opacity: .9; }
+  .pd-cover .pd-rule { position: absolute; left: 0; right: 0; top: 40%; height: 1px; background: #3f3f46; }
+  .pd-cover .pd-brand { position: absolute; left: .6in; top: 3.45in; display: flex; align-items: center; gap: 8pt; font-weight: 500; font-size: 15pt; }
+  .pd-cover .pd-brand img { width: 20pt; height: auto; }
+  .pd-cover h1 { position: absolute; left: .6in; top: 3.85in; margin: 0; font-weight: 400; font-size: 40pt; line-height: 1.08; }
+  .pd-cover .pd-date { position: absolute; left: .6in; top: 5.45in; color: #a1a1aa; font-size: 15pt; }
+
 </style>
 </head>
 <body>
@@ -243,6 +284,7 @@
           <span class="dot" aria-hidden="true"></span><span id="liveText">Loading</span>
           <button type="button" id="refresh">Refresh</button>
         </div>
+        <button type="button" id="downloadPdf" class="pill-btn" title="Download a PDF summary of this year">Download PDF</button>
         <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch theme"></button>
       </div>
     </div>
@@ -254,6 +296,7 @@
     </footer>
   </main>
 </div>
+<div id="printDeck" aria-hidden="true"></div>
 
 <script>
 const REFRESH_MS = 120000;
@@ -272,6 +315,10 @@ const STATUS_COLOR = {
 };
 const HOLLOW = new Set(["Not Started", "Deprioritized", "On Hold", "Paused", "Not set"]);
 const ATTENTION = new Set(["At Risk", "On Hold", "Paused"]);
+// Left out of objective and overall %, the same rule the sheets use.
+const NOT_COUNTED = new Set(["On Hold", "Deprioritized"]);
+// How far a sheet's % may differ from the recalculated one before it is flagged (half a point).
+const ROLLUP_TOLERANCE = 0.005;
 
 const cache = {};
 let year = "2026";
@@ -333,11 +380,27 @@ function checksFor(dept, yr) {
   }
   if (dept.overall === null || dept.overall === undefined) add("No overall progress", "The Overall Progress cell is empty");
 
+  // Roll-up check: does the sheet's Overall Progress match the average of its objectives?
+  const objScores = (dept.objectives || []).filter((o) => (o.krs || []).length && o.progress !== null).map((o) => o.progress);
+  const expectedOverall = avg(objScores);
+  if (dept.overallFromSheet && dept.overall !== null && expectedOverall !== null && Math.abs(dept.overall - expectedOverall) > ROLLUP_TOLERANCE) {
+    add("Overall % doesn't match its objectives",
+      `Sheet shows ${pct(dept.overall)}%, its ${objScores.length} objectives average ${pct(expectedOverall)}%. The Overall Progress formula probably leaves out an objective.`);
+  }
+
   (dept.objectives || []).forEach((o, i) => {
     const label = `Objective ${i + 1}: ${o.title || "(untitled)"}`;
     if (!o.title) add("Objective has no title", `Objective ${i + 1}`);
     if (!(o.krs || []).length) { add("Objective has no key results", label); return; }
     if (o.progress === null) add("Objective has no progress", label);
+
+    // Roll-up check: does the sheet's objective % match the average of its counted key results?
+    const counted = o.krs.filter((k) => !NOT_COUNTED.has(statusOf(k)) && k.progress !== null).map((k) => k.progress);
+    const expected = avg(counted);
+    if (o.fromSheet && o.progress !== null && expected !== null && Math.abs(o.progress - expected) > ROLLUP_TOLERANCE) {
+      add("Objective % doesn't match its key results",
+        `${label} · sheet shows ${pct(o.progress)}%, its ${counted.length} counted key results average ${pct(expected)}%. The formula's range probably misses some rows.`);
+    }
 
     o.krs.forEach((kr, j) => {
       const where = `${label} · KR ${j + 1}`;
@@ -363,18 +426,53 @@ function readHash() {
 function go(y, p) { location.hash = `${y}-${p}`; }
 
 /* ---------- data ---------- */
+// The last data received for each year is kept in this browser, so the page can draw
+// straight away on the next visit while the live data loads behind it.
+const SAVED_KEY = (y) => `okr-data-${y}`;
+const followedUp = {};
+
+function restoreSaved(y) {
+  if (cache[y]) return;
+  try {
+    const raw = localStorage.getItem(SAVED_KEY(y));
+    if (raw) { cache[y] = JSON.parse(raw); cache[y].saved = true; }
+  } catch (e) {}
+}
+function saveData(y, body) {
+  try { localStorage.setItem(SAVED_KEY(y), JSON.stringify(body)); } catch (e) {}
+}
+function updatedLabel(body) {
+  const at = new Date(body.updatedAt);
+  const time = at.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const sameDay = at.toDateString() === new Date().toDateString();
+  return (body.saved ? "Saved copy from " : "Updated ") + (sameDay ? time : at.toLocaleDateString([], { month: "short", day: "numeric" }) + " " + time);
+}
+
 async function load(force) {
   if (loading) return;
   loading = true;
   const y = year;
+  restoreSaved(y);
+  if (cache[y]) { $("#liveText").textContent = updatedLabel(cache[y]) + " · refreshing…"; render(); }
   try {
-    const res = await fetch(`/api/okrs?year=${y}`, { cache: force ? "reload" : "default" });
+    // Refresh asks for a unique URL so it skips the shared cache and reads the sheets directly.
+    const url = force ? `/api/okrs?year=${y}&fresh=${Date.now()}` : `/api/okrs?year=${y}`;
+    const res = await fetch(url, { cache: force ? "no-store" : "default" });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
     cache[y] = body;
+    saveData(y, body);
     $("#banner").hidden = true;
     $("#live").classList.remove("err");
-    $("#liveText").textContent = "Updated " + new Date(body.updatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    $("#liveText").textContent = updatedLabel(body);
+
+    // The shared cache answers instantly with its last copy and fetches a new one behind
+    // the scenes. If what came back is more than two minutes old, ask once more shortly after.
+    const age = Date.now() - new Date(body.updatedAt).getTime();
+    if (!force && age > 120000 && !followedUp[y]) {
+      followedUp[y] = true;
+      setTimeout(() => { if (year === y) load(false); }, 12000);
+    }
   } catch (err) {
     $("#live").classList.add("err");
     $("#liveText").textContent = cache[y] ? "Showing the last update" : "Not connected";
@@ -684,6 +782,117 @@ window.addEventListener("hashchange", () => {
 });
 document.querySelectorAll(".years button").forEach((b) => b.addEventListener("click", () => go(b.dataset.year, "overview")));
 $("#refresh").addEventListener("click", () => load(true));
+
+/* ---------- PDF summary ---------- */
+// Builds a short slide deck (cover, company overview, Executive OKRs, departments) from the
+// data on screen and opens the print dialog, where "Save as PDF" downloads it.
+const DEPTS_PER_SLIDE = 12;
+
+function pdBar(p) { return `<div class="pd-bar"><span style="width:${p === null ? 0 : pct(p)}%"></span></div>`; }
+function pdPct(p) { return p === null || p === undefined ? "–" : pct(p) + "%"; }
+function pdCompleted(ks) { return ks.filter((k) => statusOf(k) === "Completed").length; }
+function pdPlural(n, word) { return `${n} ${word}${n === 1 ? "" : "s"}`; }
+
+function buildDeck(data) {
+  const asOf = new Date(data.updatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  const depts = [...data.departments].sort((a, b) => a.name.localeCompare(b.name));
+  const live = depts.filter((d) => !d.error);
+  const exec = live.find((d) => d.slug === "executive");
+  const others = depts.filter((d) => d.slug !== "executive");
+  const allKrs = live.flatMap(krsOf);
+  const overall = avg(live.map((d) => d.overall).filter((v) => typeof v === "number"));
+  const objectiveCount = live.reduce((n, d) => n + d.objectives.length, 0);
+  const logo = document.querySelector(".brand img").getAttribute("src");
+
+  let page = 0;
+  const slide = (inner, cls = "") => {
+    page += 1;
+    return `<section class="pd-slide ${cls}">${inner}
+      <div class="pd-foot"><span>CONFIDENTIAL AND FOR INTERNAL USE ONLY</span><span>${year} OKR Summary · Data as of ${esc(asOf)} · ${page}</span></div></section>`;
+  };
+
+  const cover = slide(`
+    <div class="pd-wedge"></div><div class="pd-rule"></div>
+    <div class="pd-brand"><img src="${logo}" alt="">Ava Labs</div>
+    <h1>${year} OKR Summary</h1>
+    <div class="pd-date">${esc(asOf)}</div>`, "pd-cover");
+
+  const groupNames = [...new Set(live.map((d) => d.group))].sort();
+  const groups = groupNames.map((g) => {
+    const members = live.filter((d) => d.group === g);
+    const score = avg(members.map((d) => d.overall).filter((v) => typeof v === "number"));
+    return `<div class="pd-card">
+      <div class="pd-name">${esc(g)}</div>
+      <div class="pd-big">${pdPct(score)}</div>${pdBar(score)}
+      <div class="pd-muted pd-push">${pdPlural(members.length, "department")} · ${pdPlural(members.flatMap(krsOf).length, "key result")}</div></div>`;
+  }).join("");
+
+  const overview = slide(`
+    <p class="pd-eyebrow">${year} OKR Summary · Company</p>
+    <h2 class="pd-title">Where every team stands</h2>
+    <p class="pd-sub">Average progress across the ${pdPlural(live.length, "department")} reporting, from each team's OKR sheet.</p>
+    <div class="pd-grid" style="grid-template-columns:repeat(5,1fr);margin-top:24pt">
+      <div class="pd-card pd-stat"><div class="pd-big">${pdPct(overall)}</div><div class="pd-muted">company progress</div></div>
+      <div class="pd-card pd-stat"><div class="pd-big">${live.length}</div><div class="pd-muted">departments reporting</div></div>
+      <div class="pd-card pd-stat"><div class="pd-big">${objectiveCount}</div><div class="pd-muted">objectives</div></div>
+      <div class="pd-card pd-stat"><div class="pd-big">${allKrs.length}</div><div class="pd-muted">key results</div></div>
+      <div class="pd-card pd-stat"><div class="pd-big">${pdCompleted(allKrs)}</div><div class="pd-muted">key results completed</div></div>
+    </div>
+    <p class="pd-label">By group</p>
+    <div class="pd-grid" style="grid-template-columns:repeat(${Math.max(groupNames.length, 1)},1fr)">${groups}</div>`);
+
+  let execSlide = "";
+  if (exec && exec.objectives.length) {
+    const cols = Math.min(exec.objectives.length, 5);
+    const cards = exec.objectives.map((o, i) => `<div class="pd-card">
+      <span class="pd-badge">${String(i + 1).padStart(2, "0")}</span>
+      <div class="pd-name">${esc(o.title)}</div>
+      <div class="pd-push"><div class="pd-big">${pdPct(o.progress)}</div>${pdBar(o.progress)}
+      <div class="pd-muted">${pdPlural(o.krs.length, "key result")} · ${pdCompleted(o.krs)} completed</div></div></div>`).join("");
+    execSlide = slide(`
+      <p class="pd-eyebrow">${year} Executive OKRs</p>
+      <h2 class="pd-title">${pdPlural(exec.objectives.length, "Objective")}, ${pdPct(exec.overall)} overall</h2>
+      <p class="pd-sub">Progress on the company Objectives set by the executive team.</p>
+      <div class="pd-grid" style="grid-template-columns:repeat(${cols},1fr);margin-top:24pt;height:3.3in">${cards}</div>`);
+  }
+
+  const deptCard = (d) => {
+    const head = (pctText) => `<div class="pd-top"><div><div class="pd-name">${esc(d.name)}</div><div class="pd-muted">${esc(d.group)}</div></div><div class="pd-big">${pctText}</div></div>`;
+    if (d.error) {
+      return `<div class="pd-card pd-dept">${head("")}<div class="pd-muted pd-push">No ${year} OKRs yet</div></div>`;
+    }
+    const ks = krsOf(d);
+    return `<div class="pd-card pd-dept">${head(pdPct(d.overall))}${pdBar(d.overall)}
+      <div class="pd-muted pd-push">${pdPlural(d.objectives.length, "objective")} · ${pdPlural(ks.length, "key result")} · ${pdCompleted(ks)} completed</div></div>`;
+  };
+  const deptSlides = [];
+  for (let i = 0; i < others.length; i += DEPTS_PER_SLIDE) {
+    const chunk = others.slice(i, i + DEPTS_PER_SLIDE);
+    const more = others.length > DEPTS_PER_SLIDE ? ` (${Math.floor(i / DEPTS_PER_SLIDE) + 1} of ${Math.ceil(others.length / DEPTS_PER_SLIDE)})` : "";
+    deptSlides.push(slide(`
+      <p class="pd-eyebrow">${year} OKR Summary · Departments${more}</p>
+      <h2 class="pd-title">Department progress</h2>
+      <p class="pd-sub">Overall progress from each department's ${year} OKR sheet.</p>
+      <div class="pd-grid" style="grid-template-columns:repeat(4,1fr);grid-auto-rows:1.22in;gap:10pt;margin-top:20pt">${chunk.map(deptCard).join("")}</div>`));
+  }
+
+  return cover + overview + execSlide + deptSlides.join("");
+}
+
+const appTitle = document.title;
+$("#downloadPdf").addEventListener("click", async () => {
+  const data = cache[year];
+  if (!data) return;
+  $("#printDeck").innerHTML = buildDeck(data);
+  // The browser suggests the page title as the file name.
+  const stamp = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  document.title = `Ava Labs ${year} OKR Summary - ${stamp}`;
+  try { await document.fonts.ready; } catch (e) {}
+  const imgs = [...document.querySelectorAll("#printDeck img")];
+  await Promise.all(imgs.map((im) => (im.complete ? null : new Promise((r) => { im.onload = im.onerror = r; }))));
+  window.print();
+});
+window.addEventListener("afterprint", () => { document.title = appTitle; $("#printDeck").innerHTML = ""; });
 
 // Summary numbers on the overview jump down to their section.
 $("#view").addEventListener("click", (e) => {
